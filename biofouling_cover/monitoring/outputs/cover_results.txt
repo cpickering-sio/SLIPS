@@ -1,0 +1,116 @@
+Beta GLMM: p ~ Treatment * Week + (1|Camera)  [logit link]
+Generated: 2026-11-30 13:13:38 
+====================================================================== 
+
+-- PRIMARY test: Treatment:Week interaction (likelihood-ratio test) --
+Data: cov
+Models:
+m_noint: p ~ Treatment + Week + (1 | Camera), zi=~0, disp=~1
+m_full: p ~ Treatment * Week + (1 | Camera), zi=~0, disp=~1
+        Df      AIC      BIC logLik deviance  Chisq Chi Df Pr(>Chisq)    
+m_noint  8  -78.101  -63.131 47.050  -94.101                             
+m_full  14 -134.469 -108.272 81.234 -162.469 68.368      6  8.832e-13 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- Full model summary --
+ Family: beta  ( logit )
+Formula:          p ~ Treatment * Week + (1 | Camera)
+Data: cov
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   -134.5    -108.3      81.2    -162.5        34 
+
+Random effects:
+
+Conditional model:
+ Groups Name        Variance Std.Dev.
+ Camera (Intercept) 0.03006  0.1734  
+Number of obs: 48, groups:  Camera, 12
+
+Dispersion parameter for beta family (): 40.6 
+
+Conditional model:
+                       Estimate Std. Error z value Pr(>|z|)    
+(Intercept)             -3.7140     0.4218  -8.806  < 2e-16 ***
+TreatmentSLIPS           0.1133     0.5701   0.199    0.842    
+TreatmentAcrylic         0.2913     0.5582   0.522    0.602    
+Week3                    2.3984     0.4495   5.336 9.51e-08 ***
+Week4                    3.3928     0.4411   7.691 1.46e-14 ***
+Week5                    5.2195     0.4598  11.352  < 2e-16 ***
+TreatmentSLIPS:Week3     0.1507     0.6137   0.246    0.806    
+TreatmentAcrylic:Week3  -0.2857     0.6056  -0.472    0.637    
+TreatmentSLIPS:Week4    -2.8732     0.6727  -4.271 1.94e-05 ***
+TreatmentAcrylic:Week4  -0.1776     0.5881  -0.302    0.763    
+TreatmentSLIPS:Week5    -4.4619     0.6696  -6.663 2.68e-11 ***
+TreatmentAcrylic:Week5  -0.6330     0.6069  -1.043    0.297    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- Fixed-effect coefficients (logit scale) --
+           (Intercept)         TreatmentSLIPS       TreatmentAcrylic 
+              -3.71395                0.11330                0.29128 
+                 Week3                  Week4                  Week5 
+               2.39835                3.39285                5.21952 
+  TreatmentSLIPS:Week3 TreatmentAcrylic:Week3   TreatmentSLIPS:Week4 
+               0.15066               -0.28574               -2.87322 
+TreatmentAcrylic:Week4   TreatmentSLIPS:Week5 TreatmentAcrylic:Week5 
+              -0.17763               -4.46191               -0.63302 
+Beta precision parameter (phi): 40.579
+Camera random-intercept SD: 0.1734
+
+-- Estimated marginal cover by Treatment x Week --
+Week = 2:
+ Treatment response     SE  df asymp.LCL asymp.UCL
+ Glass       0.0238 0.0098 Inf    0.0106    0.0528
+ SLIPS       0.0266 0.0106 Inf    0.0121    0.0575
+ Acrylic     0.0316 0.0119 Inf    0.0150    0.0654
+
+Week = 3:
+ Treatment response     SE  df asymp.LCL asymp.UCL
+ Glass       0.2116 0.0350 Inf    0.1510    0.2881
+ SLIPS       0.2589 0.0378 Inf    0.1919    0.3394
+ Acrylic     0.2125 0.0346 Inf    0.1525    0.2880
+
+Week = 4:
+ Treatment response     SE  df asymp.LCL asymp.UCL
+ Glass       0.4204 0.0435 Inf    0.3382    0.5073
+ SLIPS       0.0439 0.0148 Inf    0.0225    0.0841
+ Acrylic     0.4483 0.0444 Inf    0.3636    0.5361
+
+Week = 5:
+ Treatment response     SE  df asymp.LCL asymp.UCL
+ Glass       0.8184 0.0321 Inf    0.7470    0.8731
+ SLIPS       0.0550 0.0168 Inf    0.0300    0.0990
+ Acrylic     0.7620 0.0363 Inf    0.6839    0.8257
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+-- Pairwise treatment contrasts within each week (Tukey) --
+Week = 2:
+ contrast        odds.ratio       SE  df null z.ratio p.value
+ Glass / SLIPS       0.8929  0.50900 Inf    1  -0.199  0.9785
+ Glass / Acrylic     0.7473  0.41700 Inf    1  -0.522  0.8607
+ SLIPS / Acrylic     0.8370  0.46100 Inf    1  -0.323  0.9440
+
+Week = 3:
+ contrast        odds.ratio       SE  df null z.ratio p.value
+ Glass / SLIPS       0.7680  0.22000 Inf    1  -0.920  0.6275
+ Glass / Acrylic     0.9945  0.29200 Inf    1  -0.019  0.9998
+ SLIPS / Acrylic     1.2949  0.36900 Inf    1   0.907  0.6361
+
+Week = 4:
+ contrast        odds.ratio       SE  df null z.ratio p.value
+ Glass / SLIPS      15.7985  6.25000 Inf    1   6.972 <0.0001
+ Glass / Acrylic     0.8926  0.22600 Inf    1  -0.449  0.8950
+ SLIPS / Acrylic     0.0565  0.02240 Inf    1  -7.259 <0.0001
+
+Week = 5:
+ contrast        odds.ratio       SE  df null z.ratio p.value
+ Glass / SLIPS      77.3705 30.20000 Inf    1  11.143 <0.0001
+ Glass / Acrylic     1.4074  0.41400 Inf    1   1.162  0.4759
+ SLIPS / Acrylic     0.0182  0.00693 Inf    1 -10.517 <0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+Tests are performed on the log odds ratio scale 

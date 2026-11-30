@@ -1,0 +1,95 @@
+Cubic LMM:  metric ~ Treatment * ns(Day, df = 4) + (1|Camera)
+Natural cubic spline in time; Gaussian (REML). Reference level = Glass.
+Generated: 2026-11-02 12:28:09 
+====================================================================== 
+
+
+##########  Michelson Contrast  ##########
+
+-- ANOVA (Satterthwaite). Treatment:ns(Day) rows test treatment differences in the trend --
+Type III Analysis of Variance Table with Satterthwaite's method
+                                                   Sum Sq Mean Sq NumDF   DenDF
+Treatment                                          0.0020 0.00099     2  44.791
+ns(Day, knots = KN, Boundary.knots = BK)           5.3425 1.33563     4 306.023
+Treatment:ns(Day, knots = KN, Boundary.knots = BK) 2.8832 0.36040     8 305.933
+                                                    F value Pr(>F)    
+Treatment                                            0.0807 0.9226    
+ns(Day, knots = KN, Boundary.knots = BK)           109.2368 <2e-16 ***
+Treatment:ns(Day, knots = KN, Boundary.knots = BK)  29.4762 <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- PRIMARY: treatment x time interaction, all spline terms jointly (LRT) --
+Data: d
+Models:
+m_add: y ~ Treatment + ns(Day, knots = KN, Boundary.knots = BK) + (1 | Camera)
+m_full: y ~ Treatment * ns(Day, knots = KN, Boundary.knots = BK) + (1 | Camera)
+       npar     AIC     BIC logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+m_add     9 -305.58 -271.41 161.79   -323.58                         
+m_full   17 -471.22 -406.69 252.61   -505.22 181.65  8  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Saved: cubiclmm_traj_Michelson_Contrast.png and cubiclmm_diag_Michelson_Contrast.png)
+
+
+##########  Laplacian Variance  ##########
+
+-- ANOVA (Satterthwaite). Treatment:ns(Day) rows test treatment differences in the trend --
+Type III Analysis of Variance Table with Satterthwaite's method
+                                                    Sum Sq Mean Sq NumDF
+Treatment                                            13134    6567     2
+ns(Day, knots = KN, Boundary.knots = BK)           4591598 1147900     4
+Treatment:ns(Day, knots = KN, Boundary.knots = BK) 3972504  496563     8
+                                                     DenDF F value Pr(>F)    
+Treatment                                           15.147   0.370 0.6968    
+ns(Day, knots = KN, Boundary.knots = BK)           304.258  64.671 <2e-16 ***
+Treatment:ns(Day, knots = KN, Boundary.knots = BK) 304.238  27.976 <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- PRIMARY: treatment x time interaction, all spline terms jointly (LRT) --
+Data: d
+Models:
+m_add: y ~ Treatment + ns(Day, knots = KN, Boundary.knots = BK) + (1 | Camera)
+m_full: y ~ Treatment * ns(Day, knots = KN, Boundary.knots = BK) + (1 | Camera)
+       npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+m_add     9 4359.8 4394.0 -2170.9    4341.8                         
+m_full   17 4201.6 4266.1 -2083.8    4167.6 174.21  8  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Saved: cubiclmm_traj_Laplacian_Variance.png and cubiclmm_diag_Laplacian_Variance.png)
+
+
+##########  Intensity Std  ##########
+
+-- ANOVA (Satterthwaite). Treatment:ns(Day) rows test treatment differences in the trend --
+Type III Analysis of Variance Table with Satterthwaite's method
+                                                   Sum Sq Mean Sq NumDF   DenDF
+Treatment                                              22    10.9     2  66.152
+ns(Day, knots = KN, Boundary.knots = BK)            59059 14764.7     4 306.504
+Treatment:ns(Day, knots = KN, Boundary.knots = BK)  20920  2615.0     8 306.377
+                                                   F value Pr(>F)    
+Treatment                                            0.255 0.7757    
+ns(Day, knots = KN, Boundary.knots = BK)           346.460 <2e-16 ***
+Treatment:ns(Day, knots = KN, Boundary.knots = BK)  61.361 <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- PRIMARY: treatment x time interaction, all spline terms jointly (LRT) --
+Data: d
+Models:
+m_add: y ~ Treatment + ns(Day, knots = KN, Boundary.knots = BK) + (1 | Camera)
+m_full: y ~ Treatment * ns(Day, knots = KN, Boundary.knots = BK) + (1 | Camera)
+       npar    AIC    BIC logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+m_add     9 2495.9 2530.1  -1239    2477.9                         
+m_full   17 2208.0 2272.5  -1087    2174.0 303.96  8  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Saved: cubiclmm_traj_Intensity_Std.png and cubiclmm_diag_Intensity_Std.png)
+
+ ====================================================================== 
+Reference = Glass. Natural cubic spline df = 4; Gaussian LMM.
+PRIMARY test per metric: the treatment x time interaction LRT above.

@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 # roi_mosaic.py -- contact sheet of every port ROI: columns = camera # (1-12),
-# rows = dive date. Uses the ROIs logged in CTF_results.csv. Each cell is
-# contrast-stretched so biofilm texture is visible. Camera-number headers are
-# colored by treatment (acrylic/glass/coated) so treatment groups stay legible
-# even though columns are in camera order. For eyeballing fouling across the
-# whole experiment and/or as a base image for hand-annotation.
+# rows = dive date. ROIs/source frames come from the version-controlled registry
+# data/monitoring_ROI_placement.csv. Each cell is contrast-stretched so biofilm
+# texture is visible. Camera-number headers are colored by treatment so groups
+# stay legible even though columns are in camera order.
 #
-# Usage: python3 roi_mosaic.py [N|Y]     (light condition, default N)
+# Defaults to the DIVE-LIGHT (Y) images -- the lighted set is what the study
+# uses. The no-light (N) set can be built with `python3 roi_mosaic.py N`, but it
+# is not used in the analysis.
+#
+# Usage: python3 roi_mosaic.py [Y|N]     (light condition, default Y)
 
 import os, sys, csv
 import numpy as np
 from PIL import Image, ImageDraw
 
-LIN = "/Volumes/samsung/Corinne/SLIPS082026/MONITORING_grayscale_linear"
-CSV_IN = "/Volumes/samsung/Corinne/SLIPS082026/CTF_results.csv"
-LIGHT = sys.argv[1] if len(sys.argv) > 1 else "N"
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))        # repo root
+
+# Linear grayscale TIFFs live on the external drive (excluded from the repo).
+LIN    = "/Volumes/samsung/Corinne/SLIPS082026/monitoring_ROI_%cover/MONITORING_grayscale_linear"
+CSV_IN = os.path.join(REPO, "data", "monitoring_ROI_placement.csv")
+LIGHT  = sys.argv[1] if len(sys.argv) > 1 else "Y"
 
 CELL = 150
 LEFT = 96      # room for date labels
@@ -37,7 +44,7 @@ def cell_img(row):
     x, y = int(row["ROI_x"]), int(row["ROI_y"])
     w, h = int(row["ROI_w"]), int(row["ROI_h"])
     crop = im[y:y+h, x:x+w]
-    m = circ(*crop.shape[::-1]) if crop.shape[0] != crop.shape[1] else circ(crop.shape[1], crop.shape[0])
+    m = circ(crop.shape[1], crop.shape[0])
     v = crop[m]
     lo, hi = np.percentile(v, 1), np.percentile(v, 99)
     d = np.clip((crop - lo) / (hi - lo + 1e-9), 0, 1)
@@ -45,11 +52,11 @@ def cell_img(row):
     g = (d * 255).astype(np.uint8)
     return np.asarray(Image.fromarray(g).resize((CELL, CELL)))
 
-# index rows by (camera, dive) for chosen light
+# index rows by (camera, dive) for chosen light (utf-8-sig: registry has a BOM)
 idx = {}
-for r in csv.DictReader(open(CSV_IN)):
-    if r["Light (Y/N)"] == LIGHT:
-        idx[(r["Camera #"], r["Monitoring Dive"].strip())] = r
+for r in csv.DictReader(open(CSV_IN, encoding="utf-8-sig")):
+    if r["Light (Y/N)"].strip() == LIGHT:
+        idx[(r["Camera #"].strip(), r["Monitoring Dive"].strip())] = r
 
 W = LEFT + len(CAMS) * CELL
 H = TOP + len(DIVES) * CELL
@@ -70,12 +77,18 @@ for ri, dv in enumerate(DIVES):
     for ci, cam in enumerate(CAMS):
         r = idx.get((cam, dv))
         x0, y0 = LEFT + ci * CELL, TOP + ri * CELL
-        if r is None:
+        cell = None
+        if r is not None:
+            try:                                   # skip unreadable/missing source gracefully
+                cell = cell_img(r)
+            except (FileNotFoundError, OSError):
+                cell = None
+        if cell is None:
             draw.rectangle([x0, y0, x0+CELL-1, y0+CELL-1], fill=(60, 60, 60))
             draw.text((x0+CELL//2-12, y0+CELL//2-6), "n/a", fill=(180, 180, 180))
             missing += 1
             continue
-        canvas.paste(Image.fromarray(cell_img(r)), (x0, y0))
+        canvas.paste(Image.fromarray(cell), (x0, y0))
 
 # grid lines
 for ci in range(len(CAMS)+1):
@@ -83,7 +96,7 @@ for ci in range(len(CAMS)+1):
 for ri in range(len(DIVES)+1):
     draw.line([(LEFT, TOP+ri*CELL), (W, TOP+ri*CELL)], fill=(200, 200, 200))
 
-out = "roi_mosaic_light%s.png" % LIGHT
+out = os.path.abspath("roi_mosaic_light%s.png" % LIGHT)
 canvas.save(out)
 print("saved %s  (%d cells, %d missing)  light=%s"
       % (out, len(CAMS)*len(DIVES) - missing, missing, LIGHT))

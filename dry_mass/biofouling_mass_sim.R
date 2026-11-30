@@ -83,11 +83,29 @@ summary_stats <- flange_data |>
 print(summary_stats)
 
 # =============================================================================
-# 4. NORMALITY CHECK (Shapiro-Wilk) — per Section 3.7.2 decision procedure
+# 4. GAMES-HOWELL HELPER (base R): Welch t + studentized range, unequal variance
 # =============================================================================
-# NOTE: With n=4, Shapiro-Wilk still has low power. Treat results as indicative.
-cat("\n--- Shapiro-Wilk Normality Tests on delta_W ---\n")
-by(flange_data$delta_W_g, flange_data$treatment, shapiro.test)
+# Normality is NOT pre-tested: Shapiro-Wilk is powerless at n=4. The analysis is
+# parametric but variance-robust -- Welch's t-test / Games-Howell do not assume
+# equal variance (Ruxton 2006), appropriate here as SLIPS variance is ~8x tighter
+# than the controls. Q-Q plots (Section 6c) remain as a visual normality check.
+games_howell <- function(y, g) {
+  g <- droplevels(factor(g)); lv <- levels(g); k <- length(lv)
+  m <- tapply(y, g, mean); v <- tapply(y, g, var); n <- tapply(y, g, length)
+  out <- data.frame()
+  for (i in 1:(k - 1)) for (j in (i + 1):k) {
+    a <- lv[i]; b <- lv[j]
+    se <- sqrt(v[a]/n[a] + v[b]/n[b])
+    t  <- (m[a] - m[b]) / se
+    df <- (v[a]/n[a] + v[b]/n[b])^2 /
+          ((v[a]/n[a])^2/(n[a] - 1) + (v[b]/n[b])^2/(n[b] - 1))
+    p  <- 1 - ptukey(abs(t) * sqrt(2), k, df)   # studentized range (family-wise)
+    out <- rbind(out, data.frame(comparison = paste(a, "vs", b),
+      diff = unname(m[a] - m[b]), t = unname(t), df = unname(df),
+      p.adj = unname(p)))
+  }
+  out
+}
 
 # =============================================================================
 # 5. STATISTICAL TESTS (Glass Control vs. Glass SLIPS)  — PRIMARY, per §3.7.2
@@ -100,38 +118,24 @@ cat("\n--- Two-sample t-test: Glass Control vs. SLIPS ---\n")
 t_test_result <- t.test(ctrl, slips, var.equal = FALSE)  # Welch's t-test
 print(t_test_result)
 
-cat("\n--- Mann-Whitney U test: Glass Control vs. SLIPS ---\n")
-# NOTE: at n=4 per group the smallest possible two-sided p is 0.029, so unlike
-# the n=3 Maui data this nonparametric test CAN now reach significance.
-mw_result <- wilcox.test(ctrl, slips, exact = FALSE)
-print(mw_result)
-
 # Cohen's d effect size
 cohens_d <- (mean(ctrl) - mean(slips)) /
             sqrt((sd(ctrl)^2 + sd(slips)^2) / 2)
 cat(sprintf("\nCohen's d (Control vs. SLIPS): %.3f\n", cohens_d))
 
 # =============================================================================
-# 5b. (COMPLEMENTARY) OMNIBUS TEST ACROSS ALL THREE TREATMENTS
-#     The pre-registered primary test (§3.7.2) is the pairwise Control vs SLIPS
-#     above. This 3-group omnibus is ADDED (nothing removed) because the design
-#     has three treatments; it mirrors the primary decision rule by reporting
-#     both a parametric (ANOVA + Tukey) and nonparametric (Kruskal-Wallis +
-#     BH-adjusted pairwise Wilcoxon) route, with multiple-comparison control.
+# 5b. OMNIBUS TEST ACROSS ALL THREE TREATMENTS (unequal-variance route)
+#     The primary test (§3.7.2) is the pairwise Control vs SLIPS above. This
+#     3-group omnibus is ADDED because the design has three treatments. To stay
+#     consistent with the Welch t-test (no equal-variance assumption), it uses
+#     Welch's one-way ANOVA + Games-Howell post-hoc (family-wise error control
+#     via the studentized range), rather than classical ANOVA + Tukey.
 # =============================================================================
-cat("\n--- One-way ANOVA: delta_W ~ treatment (all 3 groups) ---\n")
-aov_fit <- aov(delta_W_g ~ treatment, data = flange_data)
-print(summary(aov_fit))
+cat("\n--- Welch's one-way ANOVA: delta_W ~ treatment (unequal variance) ---\n")
+print(oneway.test(delta_W_g ~ treatment, data = flange_data, var.equal = FALSE))
 
-cat("\n--- Tukey HSD (all pairwise, family-wise error controlled) ---\n")
-print(TukeyHSD(aov_fit))
-
-cat("\n--- Kruskal-Wallis: delta_W ~ treatment (nonparametric omnibus) ---\n")
-print(kruskal.test(delta_W_g ~ treatment, data = flange_data))
-
-cat("\n--- Pairwise Wilcoxon (Benjamini-Hochberg adjusted) ---\n")
-print(pairwise.wilcox.test(flange_data$delta_W_g, flange_data$treatment,
-                           p.adjust.method = "BH", exact = FALSE))
+cat("\n--- Games-Howell post-hoc (all pairwise, unequal variance) ---\n")
+print(games_howell(flange_data$delta_W_g, flange_data$treatment), row.names = FALSE)
 
 # =============================================================================
 # 6. VISUALISATION
@@ -165,7 +169,7 @@ p1 <- ggplot(flange_data, aes(x = treatment, y = delta_W_g, color = treatment)) 
   annotate("segment", x = 2, xend = 2, y = y_brkt, yend = y_brkt - y_tick, linewidth = 0.5) +
   annotate("text", x = 1.5, y = y_brkt + 0.03, label = sig_label, size = 3.6) +
   labs(
-    title = "Dry Biomass Accrual by Treatment (~30-day deployment)",
+    title = "Dry Biomass Accrual by Treatment (~29-day deployment)",
     subtitle = "SIO Pier, La Jolla, CA (21 Aug - 19 Sep 2026); n = 4 per treatment",
     x = "Treatment",
     y = expression(Delta * "W  (g, dry mass accrual)"),
@@ -192,7 +196,7 @@ p1r <- ggplot(flange_data, aes(x = treatment, y = delta_Wr, color = treatment)) 
   stat_summary(fun = mean, geom = "crossbar", width = 0.3, fatten = 2,
                color = "black", linewidth = 0.5) +
   labs(
-    title = "Relative Dry Biomass Accrual by Treatment (~30-day deployment)",
+    title = "Relative Dry Biomass Accrual by Treatment (~29-day deployment)",
     subtitle = "SIO Pier, La Jolla, CA (21 Aug - 19 Sep 2026); n = 4 per treatment",
     x = "Treatment",
     y = expression(Delta * W[r] * "  (%, gain relative to pre-deployment mass)"),

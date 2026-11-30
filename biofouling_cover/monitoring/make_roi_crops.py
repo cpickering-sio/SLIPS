@@ -4,11 +4,10 @@
 # (N = no dive light, Y = dive light), saved full ROI resolution with a circular
 # mask and a 1-99% contrast stretch, plus a key CSV.
 #
-# ROI origins (ROI_x, ROI_y, ROI_w, ROI_h) come from ROI_placement.csv -- the
-# per-image port placements originally logged during CTF measurement and kept
-# here as a dedicated placement table. N and Y use their own per-image ROI (the
-# port sits at a different frame position under each light; ROIs are the same
-# 179x179 size and track the same physical port).
+# ROI origins (ROI_x, ROI_y, ROI_w, ROI_h) and source frames come from the
+# version-controlled registry data/monitoring_ROI_placement.csv. N and Y use
+# their own per-image ROI (the port sits at a different frame position under each
+# light; ROIs are the same 179x179 size and track the same physical port).
 #
 # Pipeline position:
 #   slips_gray_linear.sh  ->  THIS SCRIPT  ->  Fiji %cover macro  ->  cover_beta_glmm
@@ -19,10 +18,15 @@ import os, csv
 import numpy as np
 from PIL import Image
 
-LIN    = "/Volumes/samsung/Corinne/SLIPS082026/MONITORING_grayscale_linear"
-CSV_IN = "/Volumes/samsung/Corinne/SLIPS082026/monitoring_ROI_%cover/ROI_placement.csv"
-OUT    = "/Volumes/samsung/Corinne/SLIPS082026/monitoring_ROI_%cover"
-CROPS  = os.path.join(OUT, "crops")
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))        # repo root
+
+# Linear grayscale TIFFs live on the external drive (excluded from the repo).
+LIN     = "/Volumes/samsung/Corinne/SLIPS082026/monitoring_ROI_%cover/MONITORING_grayscale_linear"
+CROPS   = "/Volumes/samsung/Corinne/SLIPS082026/monitoring_ROI_%cover/crops"
+# Registry + output key are small CSVs kept in the repo.
+CSV_IN  = os.path.join(REPO, "data", "monitoring_ROI_placement.csv")
+KEY_OUT = os.path.join(REPO, "data", "monitoring_crops_key.csv")
 
 DIVE_DATE = {"1":"08-21","2":"08-28","3":"09-04","4":"09-10","5":"09-17"}
 TRT = {1:"acrylic",4:"acrylic",7:"acrylic",10:"acrylic",
@@ -49,7 +53,7 @@ def crop_img(row):
 
 os.makedirs(CROPS, exist_ok=True)
 key, missing = [], 0
-# utf-8-sig: ROI_placement.csv carries a BOM; strip it so "Camera #" keys resolve
+# utf-8-sig: the registry carries a BOM; strip it so "Camera #" keys resolve
 for r in csv.DictReader(open(CSV_IN, encoding="utf-8-sig")):
     light = r["Light (Y/N)"].strip()
     cam   = r["Camera #"].strip()
@@ -64,7 +68,7 @@ for r in csv.DictReader(open(CSV_IN, encoding="utf-8-sig")):
                 "treatment":TRT.get(int(cam),""), "light":light,
                 "source_folder":r["Folder"], "source_file":r["File_name"]})
 
-with open(os.path.join(OUT, "crops_key.csv"), "w", newline="") as f:
+with open(KEY_OUT, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["file","camera","dive","date","treatment",
                                       "light","source_folder","source_file"])
     w.writeheader()
@@ -74,4 +78,4 @@ with open(os.path.join(OUT, "crops_key.csv"), "w", newline="") as f:
 nN = sum(1 for k in key if k["light"] == "N")
 nY = sum(1 for k in key if k["light"] == "Y")
 print(f"wrote {len(key)} crops to {CROPS}  (N={nN}, Y={nY}; missing source files skipped: {missing})")
-print(f"key: {os.path.join(OUT,'crops_key.csv')}")
+print(f"key: {KEY_OUT}")

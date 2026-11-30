@@ -1,0 +1,163 @@
+LMM results  (metric ~ Treatment * Day + (1|Camera))
+Generated: 2026-10-29 14:15:20 
+====================================================================== 
+
+
+##########  Michelson Contrast  ##########
+
+-- ANOVA (look at the Treatment:Day row) --
+Type III Analysis of Variance Table with Satterthwaite's method
+              Sum Sq Mean Sq NumDF   DenDF  F value  Pr(>F)    
+Treatment     0.0985  0.0493     2  16.336   3.2995 0.06258 .  
+Day           4.8567  4.8567     1 314.222 325.2569 < 2e-16 ***
+Treatment:Day 2.2758  1.1379     2 314.214  76.2043 < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- Fixed effects --
+                         Estimate  Std. Error        df    t value     Pr(>|t|)
+(Intercept)           0.943510219 0.037669059  16.09132  25.047353 2.559737e-14
+TreatmentSLIPS       -0.063812987 0.053114585  15.91338  -1.201421 2.471641e-01
+TreatmentAcrylic      0.073824080 0.053756914  16.64939   1.373295 1.878732e-01
+Day                  -0.018579798 0.001363313 313.89637 -13.628417 1.527081e-33
+TreatmentSLIPS:Day    0.017781226 0.001922896 313.88964   9.247109 3.646843e-18
+TreatmentAcrylic:Day -0.004977855 0.001956765 314.38221  -2.543921 1.143994e-02
+
+-- Pairwise slope contrasts (emtrends, Tukey-adjusted) --
+ contrast        estimate      SE  df t.ratio p.value
+ Glass - SLIPS   -0.01778 0.00192 314  -9.247 <0.0001
+ Glass - Acrylic  0.00498 0.00196 314   2.543  0.0307
+ SLIPS - Acrylic  0.02276 0.00195 314  11.659 <0.0001
+
+Degrees-of-freedom method: kenward-roger 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+-- Variance components --
+       grp      sdcor
+1   Camera 0.06043351
+2 Residual 0.12219621
+
+-- Camera random intercepts (u_i) --
+    (Intercept)
+1   0.074273463
+2  -0.028579851
+3   0.016926883
+4   0.048432901
+5   0.072475473
+6   0.008716860
+7  -0.078590188
+8   0.009966849
+9  -0.050106334
+10 -0.044116176
+11 -0.053862471
+12  0.024462591
+
+(DHARMa residual plot saved: dharma_Michelson_Contrast.png)
+
+
+##########  Laplacian Variance  ##########
+
+-- ANOVA (look at the Treatment:Day row) --
+Type III Analysis of Variance Table with Satterthwaite's method
+               Sum Sq Mean Sq NumDF   DenDF  F value Pr(>F)    
+Treatment       74508   37254     2  10.662   1.6808  0.232    
+Day           3892010 3892010     1 313.071 175.5926 <2e-16 ***
+Treatment:Day 3087231 1543615     2 313.069  69.6420 <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- Fixed effects --
+                       Estimate Std. Error        df     t value     Pr(>|t|)
+(Intercept)          498.939657  82.699703  10.60079   6.0331493 9.928691e-05
+TreatmentSLIPS       -98.440599 116.874908  10.57223  -0.8422732 4.182813e-01
+TreatmentAcrylic     116.256051 117.292518  10.72217   0.9911634 3.434465e-01
+Day                  -18.094048   1.661022 312.98653 -10.8933249 1.210854e-23
+TreatmentSLIPS:Day    21.086782   2.344653 312.98560   8.9935621 2.344157e-17
+TreatmentAcrylic:Day  -5.268478   2.384777 313.11251  -2.2092120 2.788355e-02
+
+-- Pairwise slope contrasts (emtrends, Tukey-adjusted) --
+ contrast        estimate   SE  df t.ratio p.value
+ Glass - SLIPS     -21.09 2.34 313  -8.994 <0.0001
+ Glass - Acrylic     5.27 2.38 313   2.209  0.0712
+ SLIPS - Acrylic    26.36 2.38 313  11.071 <0.0001
+
+Degrees-of-freedom method: kenward-roger 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+-- Variance components --
+       grp    sdcor
+1   Camera 156.0457
+2 Residual 148.8791
+
+-- Camera random intercepts (u_i) --
+   (Intercept)
+1   158.438403
+2   -38.030862
+3   200.108305
+4    68.115681
+5   206.984422
+6    -1.966646
+7  -175.479685
+8   -94.960492
+9  -222.219178
+10  -51.074399
+11  -73.993068
+12   24.077519
+
+(DHARMa residual plot saved: dharma_Laplacian_Variance.png)
+
+
+##########  Intensity Std  ##########
+
+-- ANOVA (look at the Treatment:Day row) --
+Type III Analysis of Variance Table with Satterthwaite's method
+              Sum Sq Mean Sq NumDF   DenDF  F value  Pr(>F)    
+Treatment       1218     609     2  23.205   8.7414 0.00148 ** 
+Day            53283   53283     1 314.426 764.7474 < 2e-16 ***
+Treatment:Day  17032    8516     2 314.413 122.2290 < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+-- Fixed effects --
+                       Estimate Std. Error        df     t value     Pr(>|t|)
+(Intercept)          72.3483187 2.12218255  22.74524  34.0914680 4.987331e-21
+TreatmentSLIPS       -9.3116578 2.98851739  22.40972  -3.1158118 4.962040e-03
+TreatmentAcrylic      2.6670314 3.04028165  23.80303   0.8772317 3.891291e-01
+Day                  -1.9556552 0.09312602 313.88292 -21.0000933 9.043631e-62
+TreatmentSLIPS:Day    1.6398374 0.13135086 313.87172  12.4844057 2.575637e-29
+TreatmentAcrylic:Day -0.2692227 0.13362564 314.69145  -2.0147531 4.478078e-02
+
+-- Pairwise slope contrasts (emtrends, Tukey-adjusted) --
+ contrast        estimate    SE  df t.ratio p.value
+ Glass - SLIPS     -1.640 0.131 314 -12.484 <0.0001
+ Glass - Acrylic    0.269 0.134 315   2.014  0.1105
+ SLIPS - Acrylic    1.909 0.133 315  14.319 <0.0001
+
+Degrees-of-freedom method: kenward-roger 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+-- Variance components --
+       grp    sdcor
+1   Camera 2.929259
+2 Residual 8.347120
+
+-- Camera random intercepts (u_i) --
+   (Intercept)
+1    1.0395996
+2   -1.9913200
+3    0.5340116
+4    0.3662999
+5    3.6296236
+6    3.1989532
+7   -1.9004330
+8    1.7358573
+9   -3.4830192
+10   0.4945335
+11  -3.3741610
+12  -0.2499457
+
+(DHARMa residual plot saved: dharma_Intensity_Std.png)
+
+ ====================================================================== 
+Reference level = Glass (control); Day = days since first sampling.
+Treatment:Day interaction is the primary test for each metric.
