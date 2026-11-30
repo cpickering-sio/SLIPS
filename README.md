@@ -90,3 +90,8 @@ MIT — see [`LICENSE`](LICENSE).
 
 See [`CITATION.cff`](CITATION.cff). Please cite the archived release (Zenodo DOI,
 added on first release) when using this code.
+
+  ## Development note
+  Portions of the analysis, processing, and figure-generation code in this
+  repository were drafted with the assistance of Claude Code (Anthropic), with all
+  code reviewed, tested, and validated by the author.
