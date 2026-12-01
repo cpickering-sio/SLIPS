@@ -1,7 +1,6 @@
 1# =============================================================================
 # Biofouling Mass Analysis: SLIPS Local Summer 2026 Deployment
 # Flange Cap Mass Before & After (Section 3.5.3 / 3.7.2)
-# Author: Corinne Pickering
 # Description: Measured W1 (pre-deployment) and W3 (post-deployment) dry mass
 #              for 4 SLIPS-coated glass, 4 uncoated glass control,0
 #              and 4 factory acrylic flange caps (3 treatments x 4 replicates).
