@@ -118,7 +118,7 @@ For the true single-channel sensor values with **no demosaicing**, use `-D`
 (document mode) or the `unprocessed_raw` tool that ships with LibRaw.
 
 ---
-
+#Archived Methods: after conversion all images were segmented manually  
 # Batch conversion: all ORFs -> half-res grayscale (for biofouling time-series)
 
 Goal: compare biofouling on the SLIPS housings across deployment dates. Because
