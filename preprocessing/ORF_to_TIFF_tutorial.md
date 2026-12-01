@@ -94,7 +94,8 @@ trims a few masked border columns that are not part of the visible image.
 
 ---
 
-## Step 6 - Open in ImageJ
+## #Archived Methods: after conversion all images were segmented manually 
+##Step 6 - Open in ImageJ
 `File > Open...` and choose `P8210005.tiff`. No plugin required.
 
 ---
@@ -117,8 +118,7 @@ dcraw_emu -T -4 -o 0 -W P8210005.ORF
 For the true single-channel sensor values with **no demosaicing**, use `-D`
 (document mode) or the `unprocessed_raw` tool that ships with LibRaw.
 
----
-#Archived Methods: after conversion all images were segmented manually  
+--- 
 # Batch conversion: all ORFs -> half-res grayscale (for biofouling time-series)
 
 Goal: compare biofouling on the SLIPS housings across deployment dates. Because
