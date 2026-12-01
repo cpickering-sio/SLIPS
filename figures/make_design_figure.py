@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # make_design_figure.py  (stdlib only -> emits a to-scale vector SVG)
 # Orthographic experimental-design figure for the SLIPS camera array.
-# Edit the DIMENSIONS block, re-run: python3 make_design_figure.py
 # Output: experimental_design.svg  (vector; import to PowerPoint -> Convert to Shape)
 # ---------------------------------------------------------------------------
 
