@@ -200,7 +200,7 @@ conversion. This batch just creates the clean, consistent grayscale foundation.
 
 ---
 
-# Analysis metric: CTF (port-surface contrast)
+# Archived...Analysis metric: CTF (port-surface contrast)
 
 > The CTF method and original ImageJ macro are by **Nicholas Constantino**
 > (<nconstantino@ucsd.edu>),
